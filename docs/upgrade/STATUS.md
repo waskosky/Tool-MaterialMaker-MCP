@@ -2,6 +2,10 @@
 
 ## Implemented and exercised
 
+The browser icon follows the Workshop mount through the existing static-asset
+base-path handling. A nested deployment keeps its icon request within Workshop
+instead of requesting an unrelated service at the origin root.
+
 Workshop now provides runtime-only source launchers, private authenticated session
 reuse, saved native paths, discovery and repair, and a cancellable setup test. Setup
 can open before a catalog is available and resumes the first selected recipe after
