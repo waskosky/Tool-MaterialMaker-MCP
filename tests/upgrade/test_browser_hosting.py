@@ -139,6 +139,12 @@ def test_slashless_proxy_entry_loads_styles_and_authenticated_project(stripped_p
             sync.expect(page.locator('#projects')).to_have_value(project['project_id'])
             assert page.url == origin + mount + query
             assert not errors, errors
+            icon = page.locator('link[rel="icon"]')
+            assert icon.get_attribute('href') == mount + 'static/favicon.svg'
+            icon_response = context.request.get(origin + icon.get_attribute('href'))
+            assert icon_response.status == 200
+            assert icon_response.headers['content-type'].startswith('image/svg+xml')
+            assert not any(row['path'] == '/favicon.ico' for row in observed)
             screenshot = os.environ.get('MM_HOSTED_ENTRY_BROWSER_EVIDENCE')
             if screenshot:
                 page.screenshot(path=screenshot, full_page=True)
